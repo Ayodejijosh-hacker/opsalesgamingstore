@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Op Sales Gaming Store</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">Op<span class="accent">Sales</span></div>
+      <nav class="main-nav">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">Categories</a>
+        <a href="#" class="nav-link">Accounts</a>
+        <a href="#" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button id="cartBtn" class="icon-btn">Cart <span id="cartCount" class="badge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-left">
+        <h1>Level up your game — pro gear & verified accounts</h1>
+        <p class="lead">Controllers, phone coolers, thumb sleeves and verified gaming accounts — fast delivery & secure claims.</p>
+        <div><button id="ctaShop" class="btn primary">Shop Now</button></div>
+      </div>
+      <div class="hero-right">
+        <img src="logo.jpg">
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="container categories" id="categoriesRow">
+      <h2 class="section-title">Browse by Categories</h2>
+      <div class="category-list" id="categoryList">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <!-- Featured / Deals -->
+    <section class="container featured">
+      <h2 class="section-title">Featured Deals</h2>
+      <div class="toolbar" style="margin-bottom:12px;display:flex;gap:8px;align-items:center">
+        <input id="searchInput" placeholder="Search products or tags" style="flex:1;padding:8px;border-radius:8px;border:1px solid #ddd" />
+        <select id="sortSelect" style="padding:8px;border-radius:8px;border:1px solid #ddd">
+          <option value="recent">Sort: Recent</option>
+          <option value="price_asc">Price ↑</option>
+          <option value="price_desc">Price ↓</option>
+        </select>
+      </div>
+      <div id="featuredGrid" class="product-grid">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <!-- Trending -->
+    <section class="container trending">
+      <h2 class="section-title">Trending This Week</h2>
+      <div id="trendingGrid" class="product-grid">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="site-footer container">
+      <div class="footer-left">
+        <div class="logo small">Op<span class="accent">Sales</span></div>
+        <p>Pro gaming gear • Gaming accounts • Fast secure claims</p>
+      </div>
+      <div class="footer-right">
+        <p>Contact: <a href="mailto:hello@opsales.com">hello@opsales.com</a></p>
+        <p>Follow us: <span class="muted">Twitter / Discord / Instagram</span></p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-btn" data-close>&times;</button>
+      <h3>Your Cart</h3>
+      <div id="cartItems"></div>
+      <div class="cart-actions">
+        <button id="checkoutBtn" class="btn primary">Checkout (Mock)</button>
+        <button id="clearCartBtn" class="btn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Video Modal -->
+  <div id="videoModal" class="modal hidden">
+    <div class="modal-content video-modal">
+      <button class="close-btn" data-close>&times;</button>
+      <video id="fullVideo" controls playsinline></video>
+    </div>
+  </div>
+
+  <!-- Product Quick Modal -->
+  <div id="productModal" class="modal hidden">
+    <div class="modal-content product-modal">
+      <button class="close-btn" data-close>&times;</button>
+      <div id="productDetails"></div>
+    </div>
+  </div>
+
+  <!-- Admin login modal (hidden trigger) -->
+  <div id="adminLoginModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-btn" data-close>&times;</button>
+      <h3>Admin Login</h3>
+      <input id="adminPassword" placeholder="Enter password" type="password" />
+      <div class="form-row">
+        <button id="adminLoginBtn" class="btn primary">Login</button>
+      </div>
+      <p class="muted">Admin access is hidden. You must know the click location.</p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard modal -->
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-content admin-panel">
+      <button class="close-btn" data-close>&times;</button>
+      <h2>Admin Dashboard</h2>
+      <div class="admin-grid">
+        <div class="admin-form">
+          <h4>Add / Edit Product</h4>
+          <input id="pId" type="hidden" />
+          <label>Title <input id="pTitle" /></label>
+          <label>Category <input id="pCategory" /></label>
+          <label>Price <input id="pPrice" type="number" step="0.01" /></label>
+          <label>Discount (%) <input id="pDiscount" type="number" min="0" max="100" /></label>
+          <label>Stock (number) <input id="pStock" type="number" /></label>
+              <!-- preview area for selected/uploaded images -->
+              <div id="pImagePreviews" class="media-previews"></div>
+              <label style="display:block;margin-top:8px">Upload Images (max 3, 5MB each)</label>
+              <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:8px">
+                <div style="flex:1">
+                  <div id="imageDropZone" class="dropzone" style="padding:12px;border:1px dashed #ccc;border-radius:8px;cursor:pointer">Drop images here or click to select</div>
+                  <input id="pImageUpload" type="file" accept="image/*" multiple style="display:none">
+                  <div id="pImagePreviewStrip" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"></div>
+                </div>
+                <div style="width:260px">
+                  <label style="display:block">Upload Video (max 50MB)</label>
+                  <div id="uploadStatus" style="font-size:12px;margin-bottom:6px;color:#374151">Local upload server: <strong id="uploadStatusBadge">Unknown</strong></div>
+                  <div style="margin-bottom:6px">
+                    <button id="uploadIdbBtn" class="btn" style="font-size:12px;padding:6px 8px">Upload Local Videos</button>
+                    <span id="uploadIdbStatus" style="font-size:12px;margin-left:8px;color:#374151"></span>
+                  </div>
+                  <div id="videoDropZone" class="dropzone" style="padding:12px;border:1px dashed #ccc;border-radius:8px;cursor:pointer">Drop a video here or click to select</div>
+                  <input id="pVideoUpload" type="file" accept="video/*" style="display:none">
+                  <div id="pVideoPreview" class="media-previews" style="margin-top:8px"></div>
+                  <div id="videoUploadProgress" style="height:8px;background:#eee;border-radius:4px;overflow:hidden;margin-top:8px;display:none">
+                    <div id="videoUploadProgressBar" style="height:100%;width:0%;background:#3b82f6"></div>
+                  </div>
+                </div>
+              </div>
+
+<!-- NEW: Sold Out Checkbox -->
+<label>
+  <input id="pSoldOut" type="checkbox">
+  Mark as Sold Out
+</label>
+          <label>Images (comma separated URLs) <input id="pImages" /></label>
+          <label>Video URL (optional) <input id="pVideo" placeholder="https://..." /></label>
+          <label>Tags (comma separated) <input id="pTags" /></label>
+          <label>Description <textarea id="pDesc"></textarea></label>
+          <div class="form-row">
+            <button id="saveProductBtn" class="btn primary">Save Product</button>
+            <button id="clearProductBtn" class="btn">Clear</button>
+          </div>
+          <div id="adminSaveError" role="alert" aria-live="polite" style="color:#b91c1c;margin-top:8px;display:none"></div>
+        </div>
+
+        <div class="admin-list">
+          <h4>Products</h4>
+          <div id="adminProducts"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- invisible admin trigger area (bottom-right) -->
+  <div id="adminTrigger" title="secret admin spot"></div>
+
+  <script src="app.js" defer></script>
+  <script src="admin-save-fix.js" defer></script>
+</body>
+</html>
